@@ -6,6 +6,7 @@
 
 - [最新版本](https://github.com/yekong800/work-collaboration/releases/latest)
 - [历史版本](https://github.com/yekong800/work-collaboration/releases)
+- [v0.3.2 安装包](releases/v0.3.2/work-collaboration-0.3.2.zip)
 - [v0.3.1 安装包](releases/v0.3.1/work-collaboration-0.3.1.zip)
 - [v0.3.0 安装包](releases/v0.3.0/work-collaboration-0.3.0.zip)
 - [v0.2.1 安装包](releases/v0.2.1/work-collaboration-0.2.1.zip)
