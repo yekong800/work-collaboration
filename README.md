@@ -6,6 +6,7 @@
 
 - [最新版本](https://github.com/yekong800/work-collaboration/releases/latest)
 - [历史版本](https://github.com/yekong800/work-collaboration/releases)
+- [v0.3.1 安装包](releases/v0.3.1/work-collaboration-0.3.1.zip)
 - [v0.3.0 安装包](releases/v0.3.0/work-collaboration-0.3.0.zip)
 - [v0.2.1 安装包](releases/v0.2.1/work-collaboration-0.2.1.zip)
 - [v0.2.0 安装包](releases/v0.2.0/work-collaboration-0.2.0.zip)
@@ -28,7 +29,7 @@ paseo plugin ls
 
 插件 v0.3.0 起，顶部右上角状态栏显示当前版本号并自动检查更新：打开插件时检查一次，之后每小时刷新；发现新版本时高亮显示 `当前版本 → 最新版本`，点击可进入「设置 → 系统设置」。
 
-插件 v0.2.0 起可在「设置 → 版本更新」中检查并安装更新：它会读取最新 GitHub Release，校验安装包的 SHA-256，替换本机插件目录并尝试执行 `paseo plugin reload work-collaboration`。更新完成后需要重新登录工作协作。
+插件 v0.2.0 起可在「设置 → 版本更新」中检查并安装更新：它会读取最新 GitHub Release，校验安装包的 SHA-256，替换本机插件目录并尝试执行 `paseo plugin reload work-collaboration`。v0.3.1 起登录会话保存在本机并按操作系统用户保护，插件重载或更新后会自动恢复登录；退出登录、会话过期或设备撤销后需要重新登录。从 v0.3.0 及更早版本首次升级到 v0.3.1 时仍需重新登录一次。
 
 也可以手动从 Releases 下载新版本，解压覆盖已安装的目录后执行 `paseo plugin reload work-collaboration`，再通过 `paseo plugin ls` 检查运行状态。可比对发布页的 SHA-256 校验值确认下载完整性。
 
