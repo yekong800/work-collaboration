@@ -6,6 +6,8 @@
 
 - [最新版本](https://github.com/yekong800/work-collaboration/releases/latest)
 - [历史版本](https://github.com/yekong800/work-collaboration/releases)
+- [v0.2.1 安装包](releases/v0.2.1/work-collaboration-0.2.1.zip)
+- [v0.2.0 安装包](releases/v0.2.0/work-collaboration-0.2.0.zip)
 - [v0.1.0 安装包](releases/v0.1.0/work-collaboration-0.1.0.zip)
 
 ## 安装
@@ -23,7 +25,9 @@ paseo plugin ls
 
 ## 更新
 
-从 Releases 下载新版本，解压覆盖已安装的目录后执行 `paseo plugin reload work-collaboration`，再通过 `paseo plugin ls` 检查运行状态。可比对发布页的 SHA-256 校验值确认下载完整性。
+插件 v0.2.0 起可在「设置 → 版本更新」中检查并安装更新：它会读取最新 GitHub Release，校验安装包的 SHA-256，替换本机插件目录并尝试执行 `paseo plugin reload work-collaboration`。更新完成后需要重新登录工作协作。
+
+也可以手动从 Releases 下载新版本，解压覆盖已安装的目录后执行 `paseo plugin reload work-collaboration`，再通过 `paseo plugin ls` 检查运行状态。可比对发布页的 SHA-256 校验值确认下载完整性。
 
 ## 发布约定
 
