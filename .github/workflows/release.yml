@@ -1,0 +1,28 @@
+name: Publish installation package
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish package
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          directory="releases/$TAG"
+          package="work-collaboration-${TAG#v}.zip"
+          (cd "$directory" && sha256sum -c SHA256SUMS.txt)
+          gh release create "$TAG" \
+            "$directory/$package" "$directory/SHA256SUMS.txt" \
+            --verify-tag --title "工作协作 $TAG" \
+            --notes-file "$directory/CHANGELOG.md"
