@@ -1,0 +1,61 @@
+﻿name: Build scoped Paseo Windows host
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'releases/v0.9.0/paseo-collaboration-0.22.1-source.patch'
+      - '.github/workflows/build-windows-host.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+      PASEO_DESKTOP_SMOKE: '1'
+      EP_GH_IGNORE_TIME: 'true'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: getpaseo/paseo
+          ref: 81466668f3492d29ab4586eb1f91632fa9b889f5
+          path: paseo-host
+          persist-credentials: false
+      - name: Apply collaboration integration
+        working-directory: paseo-host
+        shell: bash
+        run: git apply --check ../releases/v0.9.0/paseo-collaboration-0.22.1-source.patch && git apply ../releases/v0.9.0/paseo-collaboration-0.22.1-source.patch
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        working-directory: paseo-host
+        run: node scripts/npm-retry.mjs ci
+      - name: Build Windows x64 and smoke test
+        working-directory: paseo-host
+        shell: bash
+        env:
+          PASEO_DESKTOP_SMOKE_ARTIFACT_DIR: ${{ runner.temp }}/desktop-smoke
+        run: npm run build:desktop -- --publish never --win --x64
+      - name: Hash the Windows installer
+        working-directory: paseo-host
+        shell: bash
+        run: |
+          cd packages/desktop/release
+          sha256sum Paseo-Collaboration-Setup-0.22.1-x64.exe > SHA256SUMS-windows.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: paseo-collaboration-windows-x64
+          path: |
+            paseo-host/packages/desktop/release/Paseo-Collaboration-Setup-0.22.1-x64.exe
+            paseo-host/packages/desktop/release/SHA256SUMS-windows.txt
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: desktop-smoke-diagnostics
+          path: ${{ runner.temp }}/desktop-smoke
+          if-no-files-found: ignore
