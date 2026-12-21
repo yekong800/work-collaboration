@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   publish:
@@ -22,7 +23,17 @@ jobs:
           directory="releases/$TAG"
           package="work-collaboration-${TAG#v}.zip"
           (cd "$directory" && sha256sum -c SHA256SUMS.txt)
-          gh release create "$TAG" \
-            "$directory/$package" "$directory/SHA256SUMS.txt" \
+          assets=("$directory/$package" "$directory/SHA256SUMS.txt")
+          if [[ -f "$directory/windows-workflow-run.txt" ]]; then
+            run_id="$(tr -d '[:space:]' < "$directory/windows-workflow-run.txt")"
+            [[ "$run_id" =~ ^[0-9]+$ ]]
+            gh run view "$run_id" --json conclusion --jq .conclusion | grep -Fx success
+            gh run download "$run_id" --name paseo-collaboration-windows-x64 --dir "$directory/windows"
+            (cd "$directory/windows" && sha256sum -c SHA256SUMS-windows.txt)
+            assets+=("$directory/windows/Paseo-Collaboration-Setup-0.22.1-x64.exe"
+              "$directory/windows/SHA256SUMS-windows.txt"
+              "$directory/paseo-collaboration-0.22.1-source.patch")
+          fi
+          gh release create "$TAG" "${assets[@]}" \
             --verify-tag --title "工作协作 $TAG" \
             --notes-file "$directory/CHANGELOG.md"

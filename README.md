@@ -6,6 +6,7 @@
 
 - [最新版本](https://github.com/yekong800/work-collaboration/releases/latest)
 - [历史版本](https://github.com/yekong800/work-collaboration/releases)
+- [v0.9.0 Windows 定制宿主及插件](https://github.com/yekong800/work-collaboration/releases/tag/v0.9.0)
 - [v0.8.1 安装包](releases/v0.8.1/work-collaboration-0.8.1.zip)
 - [v0.8.0 安装包](releases/v0.8.0/work-collaboration-0.8.0.zip)
 - [v0.7.2 安装包](releases/v0.7.2/work-collaboration-0.7.2.zip)
@@ -24,7 +25,7 @@
 
 ## 安装
 
-1. 安装 Paseo 0.21.6 或更高版本，在设置中启用插件。
+1. v0.9.0 Windows 用户先安装发布页中的 Paseo 0.22.1 定制宿主，在设置中启用插件。其他平台请使用此前兼容版本。
 2. 将 ZIP 解压到固定目录，如 `D:\Plugins\work-collaboration`，确保该目录直接包含 `paseo-plugin.json`。
 3. 在该 daemon 所在机器执行：
 
