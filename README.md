@@ -6,6 +6,7 @@
 
 - [最新版本](https://github.com/yekong800/work-collaboration/releases/latest)
 - [历史版本](https://github.com/yekong800/work-collaboration/releases)
+- [v0.11.0 动态授权与稳定 Hosts 视图](https://github.com/yekong800/work-collaboration/releases/tag/v0.11.0)
 - [v0.10.2 自动续期与重连修复](https://github.com/yekong800/work-collaboration/releases/tag/v0.10.2)
 - [v0.10.1 官方客户端文件树修复](https://github.com/yekong800/work-collaboration/releases/tag/v0.10.1)
 - [v0.10.0 官方客户端插件](https://github.com/yekong800/work-collaboration/releases/tag/v0.10.0)
