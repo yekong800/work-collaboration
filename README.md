@@ -8,7 +8,7 @@ Paseo 工作协作插件（`work-collaboration`）的安装说明、版本安装
 
 ## 下载
 
-从 [最新正式版](https://github.com/yekong800/work-collaboration/releases/latest) 下载 `work-collaboration-<版本号>.zip` 和 `SHA256SUMS.txt`。当前最新正式版为 **v0.16.8**（2026-12-30 发布）。
+从 [最新正式版](https://github.com/yekong800/work-collaboration/releases/latest) 下载 `work-collaboration-<版本号>.zip` 和 `SHA256SUMS.txt`。当前最新正式版为 **v0.16.9**（2026-12-31 发布）。
 
 > 只从本仓库的 GitHub Releases 下载安装包，并核对 ZIP 的 SHA-256 与 `SHA256SUMS.txt` 中的值一致后再安装。
 
@@ -72,7 +72,7 @@ opencode --version
 
 从 [最新正式版](https://github.com/yekong800/work-collaboration/releases/latest) 下载：
 
-- `work-collaboration-0.16.8.zip`（约 670 KB）
+- `work-collaboration-0.16.9.zip`（约 670 KB）
 - `SHA256SUMS.txt`
 
 安装包已内置运行依赖，无需自行编译或执行 `npm install`。也可在插件内「设置 → 系统设置 → 版本更新」检查更新。
@@ -84,7 +84,7 @@ opencode --version
 **Windows（PowerShell）**
 
 ```powershell
-$ver = "0.16.8"
+$ver = "0.16.9"
 $base = "https://github.com/yekong800/work-collaboration/releases/download/v$ver"
 $dir = "$env:USERPROFILE\PaseoPlugins\work-collaboration"
 $dl = "$env:USERPROFILE\Downloads"
@@ -107,7 +107,7 @@ paseo plugin ls
 **macOS / Linux（Shell）**
 
 ```bash
-ver="0.16.8"
+ver="0.16.9"
 base="https://github.com/yekong800/work-collaboration/releases/download/v$ver"
 dir="$HOME/PaseoPlugins/work-collaboration"
 mkdir -p "$HOME/Downloads" "$dir"
@@ -186,4 +186,4 @@ paseo plugin logs work-collaboration
 
 - 插件源码与中心服务源码托管在 Codeup；本仓库仅用于分发安装包、校验文件和安装/更新说明。
 - 插件内更新器读取 GitHub Releases API，并按 `SHA256SUMS.txt` 校验安装包。
-- 当前工程源码与最新正式版均为 v0.16.8；要求 Paseo Daemon 与 App 均 ≥ 0.22.1。
+- 当前工程源码与最新正式版均为 v0.16.9；要求 Paseo Daemon 与 App 均 ≥ 0.22.1。
