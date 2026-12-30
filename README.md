@@ -2,7 +2,7 @@
 
 Paseo 工作协作插件（`work-collaboration`）的安装说明、版本安装包、更新记录及 SHA-256 校验值。
 
-- **网页版安装说明**：[`index.html`](index.html)（下载后用浏览器打开；仓库启用 GitHub Pages 后可直接访问 <https://yekong800.github.io/work-collaboration/>）
+- **网页版安装说明**：<https://yekong800.github.io/work-collaboration/>（源文件 [`index.html`](index.html)）
 - **最新正式版**：[Releases · latest](https://github.com/yekong800/work-collaboration/releases/latest)
 - **历史版本**：[Releases](https://github.com/yekong800/work-collaboration/releases)
 
@@ -178,7 +178,7 @@ paseo plugin logs work-collaboration
 | 不能编辑/下载文件或保存冲突 | 检查分享权限与目录范围；单文件上限 2 MiB；原生编辑支持 Windows 本地固定磁盘和登记的 Linux 隔离工作区；文件被改动时会拒绝覆盖 |
 | 登录失败 | 检查用户名/密码规则、服务地址与账号是否被停用；账号由管理员创建，联系管理员处理 |
 
-更完整的网页版说明（含截图式步骤、折叠排障和插件结构说明）见 [`index.html`](index.html)。
+更完整的网页版说明见 <https://yekong800.github.io/work-collaboration/>（源文件 [`index.html`](index.html)），包含可复制的分平台命令、折叠排障和插件结构说明。
 
 ## 发布约定
 
