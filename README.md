@@ -8,7 +8,7 @@ Paseo 工作协作插件（`work-collaboration`）的安装说明、版本安装
 
 ## 下载
 
-从 [最新正式版](https://github.com/yekong800/work-collaboration/releases/latest) 下载 `work-collaboration-<版本号>.zip` 和 `SHA256SUMS.txt`。当前最新正式版为 **v0.17.0**（2026-12-31 发布）。
+从 [最新正式版](https://github.com/yekong800/work-collaboration/releases/latest) 下载 `work-collaboration-<版本号>.zip` 和 `SHA256SUMS.txt`。当前最新正式版为 **v0.17.1**（2026-12-31 发布）。
 
 > 只从本仓库的 GitHub Releases 下载安装包，并核对 ZIP 的 SHA-256 与 `SHA256SUMS.txt` 中的值一致后再安装。
 
@@ -72,7 +72,7 @@ opencode --version
 
 从 [最新正式版](https://github.com/yekong800/work-collaboration/releases/latest) 下载：
 
-- `work-collaboration-0.17.0.zip`（约 668 KB）
+- `work-collaboration-0.17.1.zip`（约 670 KB）
 - `SHA256SUMS.txt`
 
 安装包已内置运行依赖，无需自行编译或执行 `npm install`。也可在插件内「设置 → 系统设置 → 版本更新」检查更新。
@@ -84,7 +84,7 @@ opencode --version
 **Windows（PowerShell）**
 
 ```powershell
-$ver = "0.17.0"
+$ver = "0.17.1"
 $base = "https://github.com/yekong800/work-collaboration/releases/download/v$ver"
 $dir = "$env:USERPROFILE\PaseoPlugins\work-collaboration"
 $dl = "$env:USERPROFILE\Downloads"
@@ -107,7 +107,7 @@ paseo plugin ls
 **macOS / Linux（Shell）**
 
 ```bash
-ver="0.17.0"
+ver="0.17.1"
 base="https://github.com/yekong800/work-collaboration/releases/download/v$ver"
 dir="$HOME/PaseoPlugins/work-collaboration"
 mkdir -p "$HOME/Downloads" "$dir"
@@ -132,11 +132,11 @@ paseo plugin ls
 
 1. 点击侧边栏 **工作协作**，输入管理员分配的用户名和密码并登录。默认中心地址为 `https://paseo.zzzsky.top`；自建中心在「连接设置 → 服务地址」修改。
    - 用户名 3–40 位，以字母或数字开头，可包含点、下划线和短横线；密码 8–128 位。
-2. 打开要共享的 Agent 会话，点击输入框上方的 **共享会话** 胶囊，或在「工作协作 → 团队协作 → 新建共享」中选择共享项目 / 工作区 / 会话 / 子目录。
-3. 选择「指定成员」或「全团队」，按需开启读取、下载、编辑、发送消息等权限，点击 **确认分享**。
-4. 协作方在「工作协作 → 团队协作」点击 **打开会话 / 打开项目**，通过 Paseo 原生 Hosts 进入原会话。
+2. 打开要共享的 Agent 会话，点击输入框上方的 **共享会话** 胶囊，或在「工作协作 → 团队协作 → 新建共享」中先选择本机项目，再选择整个项目、指定工作区或指定会话。
+3. 选择「只浏览」或「可干预」，在「选择人员」中勾选一位或多位成员，点击 **确认分享**。
+4. 协作方在「工作协作 → 团队协作」点击 **打开会话 / 打开工作区 / 打开项目**，通过 Paseo 原生 Hosts 进入原会话。
 
-> 项目共享中的「单次工具审批」和「停止当前任务」默认关闭，开启后适用于该项目所有接收者。批准工具请求可能在源电脑执行命令；永久允许、计划审批和完整系统访问仍需在源电脑处理。
+> 只浏览仅可查看会话内容。可干预包含单次工具审批、停止任务及所属项目全部文件的读写和下载权限，即使只共享一个会话也一样。批准工具请求可能在源电脑执行命令；永久允许、计划审批和完整系统访问仍需在源电脑处理。
 
 ## 更新与卸载
 
@@ -186,4 +186,4 @@ paseo plugin logs work-collaboration
 
 - 插件源码与中心服务源码托管在 Codeup；本仓库仅用于分发安装包、校验文件和安装/更新说明。
 - 插件内更新器读取 GitHub Releases API，并按 `SHA256SUMS.txt` 校验安装包。
-- 当前工程源码与最新正式版均为 v0.17.0；要求 Paseo Daemon 与 App 均 ≥ 0.22.1。
+- 当前工程源码与最新正式版均为 v0.17.1；要求 Paseo Daemon 与 App 均 ≥ 0.22.1。
